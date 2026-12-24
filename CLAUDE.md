@@ -26,7 +26,7 @@ As of 2026-12-24, version 2.0.0 of `_extensions/apathesis/` is written and teste
 - [x] Test installing from a local copy with `quarto add`
 - [ ] Test on a real thesis
 - [x] Write `.github/README.md`, which GitHub shows instead of the root README
-- [ ] Test installing from GitHub with `quarto add simonjukl/apaquarto`
+- [x] Test installing from GitHub with `quarto add simonjukl/apaquarto`
 
 ## What is in `_extensions/apathesis/`
 
