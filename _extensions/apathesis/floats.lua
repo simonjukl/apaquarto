@@ -167,6 +167,8 @@ end
 local function write_note(float)
   -- A panel's note belongs to the whole figure
   if float.parent_id then return nil end
+  -- A chunk with eval: false has a label but no output; Quarto warns about it
+  if not float.content then return nil end
   local content = pandoc.Blocks({})
   if pandoc.utils.type(float.content) == "Block" then
     content:insert(float.content)

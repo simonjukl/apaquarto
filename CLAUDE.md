@@ -19,7 +19,7 @@ It replaces an older standalone repository, `simonjukl/quarto_apathesis`, which 
 
 ## Status
 
-As of 2026-12-24, version 2.1.0 of `_extensions/apathesis/` is written and tested with upstream at commit `8df5d14` (just after 7.3.2) and Quarto 1.12.3.
+As of 2026-12-24, version 2.1.1 of `_extensions/apathesis/` is written and tested with upstream at commit `8df5d14` (just after 7.3.2) and Quarto 1.12.3.
 
 - [x] Create `_extensions/apathesis/`
 - [x] Add an example thesis (`example-thesis/`), which is also the test book and a starting point for a new thesis
