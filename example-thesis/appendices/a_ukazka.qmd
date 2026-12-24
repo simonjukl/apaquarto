@@ -1,0 +1,5 @@
+# Ukázka přílohy
+
+Viz @fig-priloha.
+
+![Obrázek v příloze](../img/sampleimage.png){#fig-priloha width=30% apa-note="Poznámka v příloze."}

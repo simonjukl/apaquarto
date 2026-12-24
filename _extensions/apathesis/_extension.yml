@@ -1,0 +1,112 @@
+title: Czech APA7 Thesis Format
+author: Šimon Jukl
+version: 2.0.0
+quarto-required: ">=1.9.0"
+# Builds on apaquarto by W. Joel Schneider. Filters and the citation style in
+# ../apaquarto/ are used from there and never edited.
+contributes:
+  formats:
+    common:
+      execute:
+        echo: false
+      csl: ../apaquarto/apa.csl
+      fig-cap-location: top
+      tbl-cap-location: top
+      fig-align: left
+      crossref:
+        subref-labels: alpha A
+      # flextable has its own alignment
+      knitr:
+        opts_chunk:
+          ft.align: left
+      filters:
+        # Labels, abbreviations and the front pages of the html version
+        - at: pre-ast
+          path: thesis.lua
+        # Non-breaking spaces by Czech typographic rules
+        - at: pre-ast
+          path: nbsp.lua
+        # Notes under figures and tables in the pdf, and tables made by R
+        # packages. Listed twice on purpose: first to pick the note up from
+        # R chunks, then to write it.
+        - at: pre-ast
+          path: floats.lua
+        - at: post-quarto
+          path: floats.lua
+    html:
+      # Captions and notes in html are apaquarto's. They must stay html only:
+      # its apanote.lua writes notes in latex too, which would print them twice.
+      filters:
+        - at: pre-ast
+          path: ../apaquarto/apalanguage.lua
+        - at: post-quarto
+          path: ../apaquarto/floatwithsubfigure.lua
+        - at: post-render
+          path: ../apaquarto/embednote.lua
+        - at: post-render
+          path: ../apaquarto/apanote.lua
+        - at: post-render
+          path: ../apaquarto/apafloat.lua
+        - at: post-render
+          path: ../apaquarto/apacaption.lua
+        - at: post-render
+          path: ../apaquarto/apaafternote.lua
+        - at: post-render
+          path: floats.lua
+      toc: true
+      html-math-method: katex
+      mainfont: Liberation Serif, Times New Roman, Times, serif
+      monofont: Liberation Mono, Consolas, Lucida Console, Courier New, monospace
+      css: apa.css
+      include-after-body:
+        - references-order.html
+      # Plots in the font of the text. png() and cairo_pdf() take it by name.
+      knitr:
+        opts_chunk:
+          dev: png
+          dev.args:
+            png:
+              type: cairo
+              family: Liberation Serif
+    pdf:
+      documentclass: scrreprt
+      classoption: ["oneside", "open=any"]
+      pdf-engine: xelatex
+      papersize: a4
+      geometry:
+        - top=25mm
+        - bottom=20mm
+        - left=35mm
+        - right=15mm
+        - includefoot
+      # The Liberation fonts ship with TeX Live
+      mainfont: "Liberation Serif"
+      monofont: "Liberation Mono"
+      knitr:
+        opts_chunk:
+          crop: false      # cropping would change the size of the letters
+          dev: cairo_pdf
+          dev.args:
+            cairo_pdf:
+              family: Liberation Serif
+      fontsize: 12pt
+      linestretch: 1.5
+      number-sections: true
+      number-depth: 3
+      # The contents and lists are placed by before-body.tex, between the
+      # abstracts and the abbreviations
+      toc: false
+      toc-depth: 3
+      lof: false
+      lot: false
+      colorlinks: true
+      linkcolor: black
+      citecolor: black
+      urlcolor: black
+      # Figures and tables stay where they are written (tables: preamble.tex).
+      # Long tables cannot move, so letting others move mixes up their order.
+      fig-pos: "H"
+      include-in-header:
+        - preamble.tex
+      template-partials:
+        - before-body.tex

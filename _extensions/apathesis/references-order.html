@@ -1,0 +1,14 @@
+<script>
+// Quarto sorts a book's reference list by English rules, whatever its language.
+// This sorts it again by the first author's surname in the language of the page
+// (in Czech, "Ch" after "H"). Works by the same author keep their order.
+(() => {
+  const list = document.getElementById("refs");
+  if (!list) return;
+  const surname = (entry) => entry.textContent.trim().split(/[,.(]/)[0];
+  const order = new Intl.Collator(document.documentElement.lang || "en");
+  [...list.children]
+    .sort((a, b) => order.compare(surname(a), surname(b)))
+    .forEach((entry) => list.append(entry));
+})();
+</script>

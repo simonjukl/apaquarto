@@ -1,0 +1,66 @@
+# Tabulky
+
+Viz @tbl-kableextra, @tbl-markdown a @tbl-knitr.
+
+```{r}
+#| label: setup-tabulky
+x <- head(iris[, c(5, 1, 2)], 3)
+has <- function(p) requireNamespace(p, quietly = TRUE)
+```
+
+```{r}
+#| label: tbl-kableextra
+#| tbl-cap: "Tabulka z balíčku kableExtra"
+#| tbl-pos: "H"
+#| apa-note: "NOTE-KBL: *kurzíva* a citace @novak2020."
+#| eval: !expr has("kableExtra")
+kableExtra::kbl(x, booktabs = TRUE)
+```
+
+::: {#tbl-markdown apa-note="NOTE-MD: poznámka."}
+
+| Skupina | M   | SD  |
+|:--------|:---:|:---:|
+| A       | 1,5 | 0,2 |
+| B       | 1,7 | 0,3 |
+
+Tabulka v Markdownu
+:::
+
+```{r}
+#| label: tbl-knitr
+#| tbl-cap: "Tabulka z knitr::kable()"
+#| apa-note: "NOTE-KNITR: poznámka."
+knitr::kable(x)
+```
+
+```{r}
+#| label: tbl-flextable
+#| tbl-cap: "Tabulka z balíčku flextable"
+#| apa-note: "NOTE-FLEX: poznámka."
+#| eval: !expr has("flextable")
+flextable::flextable(x)
+```
+
+```{r}
+#| label: tbl-tinytable
+#| tbl-cap: "Tabulka z balíčku tinytable"
+#| apa-note: "NOTE-TT: poznámka."
+#| eval: !expr has("tinytable")
+tinytable::tt(x)
+```
+
+| Skupina | M   |
+|:--------|:---:|
+| A       | 1,5 |
+
+: Tabulka v Markdownu bez poznámky {#tbl-bez}
+
+```{r}
+#| label: tbl-dlouha
+#| tbl-cap: "Tabulka delší než stránka"
+#| apa-note: "NOTE-LONG: poznámka pod dlouhou tabulkou."
+knitr::kable(iris[1:45, c(5, 1, 2)], row.names = FALSE)
+```
+
+Text po tabulce.

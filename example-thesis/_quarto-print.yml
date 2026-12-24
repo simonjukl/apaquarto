@@ -1,0 +1,20 @@
+# The version for two-sided printing. The online version is not affected.
+#
+#   quarto render --profile print --to apathesis-pdf
+#
+# Only what is written here differs from _quarto.yml.
+project:
+  output-dir: _thesis_print
+
+book:
+  output-file: "thesis-print"
+
+format:
+  apathesis-pdf:
+    classoption: ["twoside", "open=any"]
+    geometry:
+      - top=25mm
+      - bottom=20mm
+      - inner=35mm      # the bound edge
+      - outer=15mm
+      - includefoot

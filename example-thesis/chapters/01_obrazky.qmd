@@ -1,0 +1,39 @@
+# Obrázky
+
+Viz @fig-r, @fig-markdown, @fig-blok, @fig-bez a @fig-panely, zejména @fig-panely-1.
+
+```{r}
+#| label: fig-r
+#| fig-cap: "Obrázek z R"
+#| fig-pos: "H"
+#| out-width: "60%"
+#| apa-note: "NOTE-R: *kurzíva*, citace @novak2020 a $\\delta = 0$."
+plot(1:3)
+```
+
+![Obrázek z Markdownu](../img/sampleimage.png){#fig-markdown width=30% fig-pos="H" apa-note="NOTE-IMG: poznámka."}
+
+::: {#fig-blok apa-note="NOTE-DIV: poznámka." fig-pos="H"}
+
+![](../img/sampleimage.png){width=30%}
+
+Obrázek v bloku
+:::
+
+```{r}
+#| label: fig-bez
+#| fig-cap: "Obrázek bez poznámky"
+#| out-width: "60%"
+plot(3:1)
+```
+
+```{r}
+#| label: fig-panely
+#| fig-cap: "Tři panely"
+#| fig-subcap: ["První", "Druhý", "Třetí"]
+#| layout-ncol: 2
+#| apa-note: "NOTE-SUB: poznámka k celému obrázku, která je dost dlouhá na to, aby se ukázalo, že využívá celou šířku stránky."
+plot(1:3)
+plot(3:1)
+plot(c(1, 3, 2))
+```

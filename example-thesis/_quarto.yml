@@ -1,0 +1,76 @@
+# An example thesis. Copy this folder to start a new one.
+project:
+  type: book
+  output-dir: _thesis
+
+book:
+  title: "Název práce"
+  subtitle: "Title in English"
+  author: "Jméno Příjmení"
+  date: "2027-05-01"
+  date-format: "YYYY"
+  output-file: "thesis"
+  chapters:
+    - index.qmd                # the html front page; has to exist
+    - chapters/00_uvod.qmd
+    - chapters/01_obrazky.qmd
+    - chapters/02_tabulky.qmd
+    - references.qmd
+  appendices:
+    - appendices/a_ukazka.qmd
+
+lang: cs
+# no-hyphenation: true       # never break words at the end of a line in the pdf
+bibliography: references.bib
+
+# Everything here is optional: a page without its field is left out.
+thesis:
+  type: "Diplomová práce"
+  university: "Univerzita Karlova"
+  faculty: "Filozofická fakulta"
+  department: "Katedra psychologie"
+  advisor: "Jméno Vedoucího"
+  # consultant: "Jméno Konzultanta"
+  program: "Psychologie"
+  # logo: "img/logo.jpg"
+  # logo-width: "5cm"
+  statement:
+    location: "Praze"
+    date: "1. 5. 2027"
+    text: |
+      Prohlašuji, že jsem práci vypracoval/a samostatně.
+
+      Druhý odstavec prohlášení.
+  acknowledgment:
+    text: "Děkuji všem."
+  abstract:
+    cs:
+      text: "Český abstrakt."
+      keywords: "první; druhé; třetí"
+    en:
+      text: "English abstract."
+      keywords: "first; second; third"
+  lof: true                  # list of figures
+  lot: true                  # list of tables
+  abbreviations:
+    file: "abbreviations.csv"
+
+  # How panels of a figure are labelled: "Panel A." (default), "A" or "(a)"
+  # panel-label: "(a)"
+
+# With small letters, "(a)", this makes references in html match:
+# crossref:
+#   subref-labels: alpha a
+
+# Any label can be changed, for example:
+# language:
+#   thesis-advisor-label: "Školitel"
+
+format:
+  apathesis-html: default
+  apathesis-pdf:
+    keep-tex: true
+    # Figures stay where they are written. This moves them to the top or bottom
+    # of a page instead; one with its own fig-pos: "H", for example in the
+    # appendix, still stays in place.
+    # fig-pos: "tb"

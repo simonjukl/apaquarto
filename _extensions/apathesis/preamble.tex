@@ -1,0 +1,57 @@
+% The parts of the look that Quarto has no setting for.
+
+% No page numbers until the text begins; before-body.tex switches them on
+\AtBeginDocument{\pagestyle{empty}}
+\renewcommand{\chapterpagestyle}{empty}
+
+% Headings: the text's own font, no full stop after the number
+\KOMAoptions{numbers=noendperiod}
+\addtokomafont{disposition}{\rmfamily}
+\newlength{\chapterafterskip}
+\setlength{\chapterafterskip}{1\baselineskip}
+\RedeclareSectionCommand[font=\Large\bfseries, beforeskip=0pt, afterskip=\chapterafterskip]{chapter}
+\RedeclareSectionCommand[font=\large\bfseries]{section}
+\RedeclareSectionCommand[font=\normalsize\bfseries]{subsection}
+\AfterTOCHead[toc]{\vspace{\chapterafterskip}}
+\AfterTOCHead[lof]{\vspace{\chapterafterskip}}
+\AfterTOCHead[lot]{\vspace{\chapterafterskip}}
+
+% APA captions: bold number, title under it in italics, both on the left
+\usepackage{caption}
+\DeclareCaptionLabelSeparator{newlineskip}{\\[16pt]}
+\captionsetup{
+  format=plain, position=above, labelfont=bf, textfont=it,
+  labelsep=newlineskip, justification=raggedright, singlelinecheck=false,
+  skip=10pt
+}
+\captionsetup[longtable]{skip=8pt}
+
+% Tables stay where they are written, on the left, with even spacing
+\usepackage{float}
+\usepackage{needspace}
+\floatplacement{table}{H}
+\usepackage{longtable}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{\fill}
+\setlength{\LTpre}{\dimexpr\intextsep+10pt}
+\setlength{\LTpost}{\intextsep}
+% Written by notes.lua. Each starts a line at a fixed distance from what is
+% above it, whether that is a picture, a table or a long table.
+\newcommand{\apathesisgap}[1]{\par\nopagebreak\nointerlineskip\vspace{#1}{\parskip=0pt\noindent}}
+\newcommand{\apathesisbody}{\apathesisgap{8pt}}
+\newcommand{\apathesisnote}{\apathesisgap{8pt}\strut}
+\newcommand{\apathesislongnote}{\par\nopagebreak\vspace{-\LTpost}\apathesisnote}
+
+% Pages may end at different heights. Two-sided printing would otherwise
+% stretch the space around figures to fill every page.
+\raggedbottom
+
+% Footnotes without a hanging indent
+\deffootnote{1em}{0em}{\thefootnotemark.\enskip}
+
+% How much of a page figures and tables may fill
+\setcounter{topnumber}{2}
+\setcounter{bottomnumber}{2}
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\floatpagefraction}{0.70}
