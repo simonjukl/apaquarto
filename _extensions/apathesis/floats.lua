@@ -199,17 +199,22 @@ local function write_note(float)
 
   add_note_row(float, #content)
   local text = pandoc.Inlines({
-    pandoc.RawInline("latex", long and "\\apathesislongnote " or "\\apathesisnote "),
+    pandoc.RawInline("latex", long and "\\strut " or "\\apathesisnote "),
     pandoc.Emph({ pandoc.Str(word .. ".") }),
     pandoc.Space(),
   })
   text:extend(pandoc.utils.blocks_to_inlines(quarto.utils.string_to_blocks(note)))
   if long then
-    -- After the table rather than in it: inside, Quarto would repeat the title
-    -- on every page and list the table once for each
+    -- Beside the table rather than in it: inside, Quarto would repeat the title
+    -- on every page and list the table once for each. The note is stored first,
+    -- and preamble.tex prints it with the last rows of the table.
     return pandoc.Div({
-      keep_together(content), float.__quarto_custom_node, pandoc.Para(text),
-      pandoc.RawBlock("latex", "\\vspace{\\intextsep}") })
+      keep_together(content),
+      pandoc.RawBlock("latex", "\\begin{apathesislongnote}"),
+      pandoc.Para(text),
+      pandoc.RawBlock("latex", "\\end{apathesislongnote}"),
+      float.__quarto_custom_node,
+      pandoc.RawBlock("latex", "\\apathesisleftnote") })
   end
   content:insert(pandoc.Para(text))
   float.content = content

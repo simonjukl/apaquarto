@@ -31,6 +31,7 @@
 \usepackage{needspace}
 \floatplacement{table}{H}
 \usepackage{longtable}
+\usepackage{etoolbox}
 \setlength{\LTleft}{0pt}
 \setlength{\LTright}{\fill}
 \setlength{\LTpre}{\dimexpr\intextsep+10pt}
@@ -40,7 +41,45 @@
 \newcommand{\apathesisgap}[1]{\par\nopagebreak\nointerlineskip\vspace{#1}{\parskip=0pt\noindent}}
 \newcommand{\apathesisbody}{\apathesisgap{8pt}}
 \newcommand{\apathesisnote}{\apathesisgap{8pt}\strut}
-\newcommand{\apathesislongnote}{\par\nopagebreak\vspace{-\LTpost}\apathesisnote}
+
+% The note of a table over several pages. It is stored before the table and
+% printed as part of the table's last foot, so it cannot be on a page of its own:
+% when it does not fit under the last row, the last two rows move with it to the
+% next page, under a repeated header.
+\makeatletter
+\newsavebox{\apathesisnotebox}
+\newsavebox{\apathesislastrows}
+\newenvironment{apathesislongnote}
+  {\par\global\setbox\apathesisnotebox\vbox\bgroup\begin{minipage}{\linewidth}}
+  {\end{minipage}\egroup}
+\newcommand{\apathesisaddnote}{%
+  \ifvoid\apathesisnotebox\else
+    % The kerns make the heights include the depth of the last line
+    \setbox\z@\vbox{\unvbox\z@\kern\z@\nobreak}%
+    \global\setbox\LT@lastfoot\vbox{%
+      \ifvoid\LT@lastfoot\copy\LT@foot\else\unvbox\LT@lastfoot\fi
+      \nobreak\vskip 8pt\box\apathesisnotebox\kern\z@}%
+  \fi}
+\newcommand{\apathesissplit}{%
+  \splittopskip\z@skip \splitmaxdepth\maxdimen \vbadness\@M
+  \setbox\@cclv\vsplit\z@ to \dimexpr\ht\z@-1.5\normalbaselineskip\relax
+  \setbox\apathesislastrows\box\z@
+  \setbox\@cclv\vbox{\unvbox\@cclv\copy\LT@foot\vss}}
+\newcommand{\apathesispatchfailed}{%
+  \PackageWarning{apathesis}{longtable has changed, so a note may be on a page of its own}}
+\patchcmd{\LT@output}{\setbox\z@\vbox{\unvbox\@cclv}}
+  {\setbox\z@\vbox{\unvbox\@cclv}\apathesisaddnote}{%
+  \patchcmd{\LT@output}{\setbox\@cclv\vbox{\unvbox\z@\copy\LT@foot\vss}}
+    {\apathesissplit}{}{\apathesispatchfailed}%
+  \patchcmd{\LT@output}{\setbox\z@\vbox{\box\LT@head}}
+    {\setbox\z@\vbox{\box\LT@head\nobreak\unvbox\apathesislastrows}}{}{\apathesispatchfailed}%
+  }{\apathesispatchfailed}
+% Prints the note if the table was not a longtable after all
+\newcommand{\apathesisleftnote}{%
+  \ifvoid\apathesisnotebox\else
+    \par\nopagebreak\vspace{-\LTpost}\nopagebreak\vspace{8pt}\noindent\box\apathesisnotebox\par\vspace{\intextsep}%
+  \fi}
+\makeatother
 
 % Pages may end at different heights. Two-sided printing would otherwise
 % stretch the space around figures to fill every page.

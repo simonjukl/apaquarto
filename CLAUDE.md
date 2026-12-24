@@ -19,7 +19,7 @@ It replaces an older standalone repository, `simonjukl/quarto_apathesis`, which 
 
 ## Status
 
-As of 2026-12-24, version 2.1.1 of `_extensions/apathesis/` is written and tested with upstream at commit `8df5d14` (just after 7.3.2) and Quarto 1.12.3.
+As of 2026-12-24, version 2.2.0 of `_extensions/apathesis/` is written and tested with upstream at commit `8df5d14` (just after 7.3.2) and Quarto 1.12.3.
 
 - [x] Create `_extensions/apathesis/`
 - [x] Add an example thesis (`example-thesis/`), which is also the test book and a starting point for a new thesis
@@ -48,7 +48,7 @@ How it works, and what to keep in mind when changing it:
 - **PDF figures and tables are built by Quarto itself.** `floats.lua` only adds the note. Do not go back to writing whole LaTeX figures in Lua, as version 1 did: that crashed on `fig-subcap`.
 - **HTML captions and notes use upstream's filters**, listed under `html:` only. Upstream's `apanote.lua` also writes notes in LaTeX, so in the shared list it prints them twice in the PDF. Upstream's `apalanguage.lua` must run first, or captions stay on one line.
 - **Everything stays where it is written** (`H`). Markdown and `knitr::kable()` tables cannot float in LaTeX, so letting others float puts them out of order.
-- **Long tables:** the note goes after the table, not inside it, otherwise the title repeats on every page and in the list of tables. Tables of up to 25 rows are kept on one page; the note of a longer one could still land on the next page.
+- **Long tables:** the note is not part of the Quarto float, otherwise the title repeats on every page and in the list of tables. `floats.lua` stores it in a box before the table, and `preamble.tex` patches longtable's output routine (`\LT@output`) to print it with the last foot. If the note does not fit under the last row, the last two rows move with it to the next page. Tested with 150 tables of 26 to 75 rows (kable, kableExtra, flextable). If longtable changes and the patch no longer applies, the log warns "longtable has changed". Tables of up to 25 rows are kept on one page.
 - **Panel labels** come from `thesis: panel-label`, whose value is the first label written out ("Panel A.", "A", "(a)"). In HTML, `floats.lua` rewrites the label that upstream's `floatwithsubfigure.lua` makes.
 - **Two-sided printing** is a Quarto profile, `example-thesis/_quarto-print.yml`, so the online version cannot be affected.
 - **Citations** use upstream's `apa.csl`, which sorts by author, then date. Quarto makes the HTML book's reference list in a separate step that ignores the language and sorts it by English rules, so `references-order.html` sorts it again in the browser by the first author's surname (Č after C, Ch after H).
