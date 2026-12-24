@@ -25,7 +25,7 @@ The example also needs R with `knitr`, `rmarkdown`, `flextable`, `kableExtra` an
 
 ## What it does
 
-- Front pages from the `thesis:` settings in `_quarto.yml`: title page, declaration, acknowledgment, Czech and English abstract, contents, lists of figures and tables, abbreviations. A page without its setting is left out.
+- Front pages from the `thesis:` settings in `_quarto.yml`: title page, declaration, declaration of AI use, acknowledgment, Czech and English abstract, contents, lists of figures and tables, abbreviations. A page without its setting is left out.
 - APA captions, numbers and notes for figures and tables, whether they come from Markdown or R. Write the note as `apa-note`.
 - The same font in the text, tables and R plots.
 - Non-breaking spaces by Czech typographic rules.

@@ -7,6 +7,7 @@
 local labels = {
   ["figure-table-note"] = "Poznámka",
   ["thesis-statement-title"] = "Prohlášení",
+  ["thesis-ai-declaration-title"] = "Deklarace použití AI",
   ["thesis-acknowledgment-title"] = "Poděkování",
   ["thesis-abstract-cs-title"] = "Abstrakt",
   ["thesis-abstract-en-title"] = "Abstract",
@@ -86,6 +87,10 @@ local function html_front_pages(thesis, language)
     if statement.location and statement.date then
       out:insert(pandoc.Para("V " .. str(statement.location) .. " dne " .. str(statement.date)))
     end
+  end
+  if thesis["ai-declaration"] and thesis["ai-declaration"].text then
+    heading("thesis-ai-declaration-title", "deklarace-ai")
+    out:extend(blocks(thesis["ai-declaration"].text))
   end
   if thesis.acknowledgment and thesis.acknowledgment.text then
     heading("thesis-acknowledgment-title", "podekovani")

@@ -41,6 +41,14 @@ thesis:
       Prohlašuji, že jsem práci vypracoval/a samostatně.
 
       Druhý odstavec prohlášení.
+  # Required by the faculty even if no AI was used. This is the faculty's
+  # template without its sentence on prompts: "Klíčové prompty, které jsem
+  # použil/-a, jsou následující [příklady klíčových promptů]."
+  # Without AI: "Při přípravě této diplomové práce jsem nepoužil/-a žádné nástroje AI."
+  # https://uisk.ff.cuni.cz/cs/studium/pravidla-a-pokyny-pro-pouzivani-ai-studenty/
+  ai-declaration:
+    text: |
+      Při přípravě této diplomové práce jsem využil/-a [název nástroje/služby] za účelem [uvedení důvodu]. Po použití tohoto [nástroje/služby] jsem důkladně revidoval/-a a upravil/-a obsah podle potřeby a plně přejímám odpovědnost za výslednou podobu práce.
   acknowledgment:
     text: "Děkuji všem."
   abstract:

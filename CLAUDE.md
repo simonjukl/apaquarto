@@ -19,7 +19,7 @@ It replaces an older standalone repository, `simonjukl/quarto_apathesis`, which 
 
 ## Status
 
-As of 2026-12-24, version 2.0.0 of `_extensions/apathesis/` is written and tested with upstream at commit `8df5d14` (just after 7.3.2) and Quarto 1.12.3.
+As of 2026-12-24, version 2.1.0 of `_extensions/apathesis/` is written and tested with upstream at commit `8df5d14` (just after 7.3.2) and Quarto 1.12.3.
 
 - [x] Create `_extensions/apathesis/`
 - [x] Add an example thesis (`example-thesis/`), which is also the test book and a starting point for a new thesis
@@ -70,7 +70,7 @@ Copy `example-thesis/` to a temporary folder, copy `_extensions/apaquarto` and `
 
 ## Why not upstream's thesis mode or its PDF filters
 
-- **`documentmode: thesis`** follows Temple University's layout (copyright page, "CHAPTER 1", headings in capitals). It has no pages for Prohlášení, separate Czech and English abstracts or Seznam zkratek, and it does not support PDF books: upstream uses the `article` class, which has no `\chapter`.
+- **`documentmode: thesis`** follows Temple University's layout (copyright page, "CHAPTER 1", headings in capitals). It has no pages for Prohlášení, Deklarace použití AI, separate Czech and English abstracts or Seznam zkratek, and it does not support PDF books: upstream uses the `article` class, which has no `\chapter`.
 - **`floatnote.lua` and `floatlatex.lua`** need `apalatex.tex`, which changes the look (indented paragraphs, unnumbered chapters), and they number figures without the chapter ("Obrázek 1" instead of "Obrázek 1.1").
 
 ## Updating from upstream

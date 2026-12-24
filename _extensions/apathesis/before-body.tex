@@ -61,6 +61,19 @@ $thesis.statement.text$
 \clearpage
 $endif$
 
+% ---- AI use declaration (Deklarace použití AI) ----
+$if(thesis.ai-declaration)$
+\thispagestyle{empty}
+\vspace*{\fill}
+{\Large\bfseries $language.thesis-ai-declaration-title$}
+
+\vspace{\chapterafterskip}
+
+$thesis.ai-declaration.text$
+
+\clearpage
+$endif$
+
 % ---- Acknowledgment (Poděkování) ----
 $if(thesis.acknowledgment)$
 \thispagestyle{empty}
