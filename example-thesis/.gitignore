@@ -1,0 +1,8 @@
+# Made by Quarto when rendering
+/.quarto/
+/_thesis/
+/_thesis_print/
+/thesis.tex
+/thesis-print.tex
+*_files/
+*_cache/
