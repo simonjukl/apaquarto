@@ -29,6 +29,7 @@ The example also needs R with `knitr`, `rmarkdown`, `flextable`, `kableExtra` an
 - APA captions, numbers and notes for figures and tables, whether they come from Markdown or R. Write the note as `apa-note`.
 - The same font in the text, tables and R plots.
 - Non-breaking spaces by Czech typographic rules.
+- PDF/A-2u, the archival format universities ask for. After `quarto install verapdf` (needs Java), every render also checks it
 - A two-sided version for printing: `quarto render --profile print --to apathesis-pdf`
 
 The comments in [`example-thesis/_quarto.yml`](../example-thesis/_quarto.yml) explain the options. Word output is not supported.

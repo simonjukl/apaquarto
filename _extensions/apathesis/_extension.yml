@@ -1,6 +1,6 @@
 title: Czech APA7 Thesis Format
 author: Šimon Jukl
-version: 2.2.0
+version: 2.3.0
 quarto-required: ">=1.9.0"
 # Builds on apaquarto by W. Joel Schneider. Filters and the citation style in
 # ../apaquarto/ are used from there and never edited.
@@ -33,6 +33,9 @@ contributes:
           path: floats.lua
         - at: post-quarto
           path: floats.lua
+        # Fonts in R plots, for PDF/A. Late, when paths include the chapter's folder
+        - at: post-quarto
+          path: plot-fonts.lua
     html:
       # Captions and notes in html are apaquarto's. They must stay html only:
       # its apanote.lua writes notes in latex too, which would print them twice.
@@ -71,7 +74,11 @@ contributes:
     pdf:
       documentclass: scrreprt
       classoption: ["oneside", "open=any"]
-      pdf-engine: xelatex
+      # PDF/A for archives. Universities check it with veraPDF, and so does
+      # Quarto after "quarto install verapdf". It needs LuaLaTeX: XeLaTeX stops
+      # at the first equation.
+      pdf-engine: lualatex
+      pdf-standard: a-2u
       papersize: a4
       geometry:
         - top=25mm

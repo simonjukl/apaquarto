@@ -19,7 +19,7 @@ It replaces an older standalone repository, `simonjukl/quarto_apathesis`, which 
 
 ## Status
 
-As of 2026-12-24, version 2.2.0 of `_extensions/apathesis/` is written and tested with upstream at commit `8df5d14` (just after 7.3.2) and Quarto 1.12.3.
+As of 2026-12-25, version 2.3.0 of `_extensions/apathesis/` is written and tested with upstream at commit `8df5d14` (just after 7.3.2) and Quarto 1.12.3.
 
 - [x] Create `_extensions/apathesis/`
 - [x] Add an example thesis (`example-thesis/`), which is also the test book and a starting point for a new thesis
@@ -37,6 +37,7 @@ Prefer a Quarto setting over Lua, and Lua over LaTeX.
 | `_extension.yml` | The format: page size, margins, fonts, which filters run |
 | `thesis.lua` | Czech labels (changeable under `language:`), abbreviations from a CSV file, front pages in HTML |
 | `floats.lua` | Notes under figures and tables in the PDF; one look for tables from different R packages |
+| `plot-fonts.lua` | Adds an entry PDF/A requires to the fonts in R plots |
 | `nbsp.lua` | Non-breaking spaces after one-letter Czech words, around `=`, before `%` |
 | `before-body.tex` | Front pages of the PDF, and where page numbers start |
 | `preamble.tex` | What Quarto has no setting for: heading sizes, APA captions, spacing |
@@ -50,6 +51,10 @@ How it works, and what to keep in mind when changing it:
 - **Everything stays where it is written** (`H`). Markdown and `knitr::kable()` tables cannot float in LaTeX, so letting others float puts them out of order.
 - **Long tables:** the note is not part of the Quarto float, otherwise the title repeats on every page and in the list of tables. `floats.lua` stores it in a box before the table, and `preamble.tex` patches longtable's output routine (`\LT@output`) to print it with the last foot. If the note does not fit under the last row, the last two rows move with it to the next page. Tested with 150 tables of 26 to 75 rows (kable, kableExtra, flextable). If longtable changes and the patch no longer applies, the log warns "longtable has changed". Tables of up to 25 rows are kept on one page.
 - **Panel labels** come from `thesis: panel-label`, whose value is the first label written out ("Panel A.", "A", "(a)"). In HTML, `floats.lua` rewrites the label that upstream's `floatwithsubfigure.lua` makes.
+- **PDF/A-2u** is the default (`pdf-standard: a-2u`), because Charles University only accepts PDF/A (Opatření rektora č. 43/2026, čl. 5, recommends 2u among others). Three things depend on it:
+  - The engine must be LuaLaTeX. XeLaTeX stops at the first equation.
+  - LaTeX then replaces `\@makecaption` at the start of the document, which loses the APA captions. `preamble.tex` puts the `caption` package's version back.
+  - `cairo_pdf()` leaves `CIDToGIDMap` out of fonts with letters such as ě, ř or β. `plot-fonts.lua` adds it to the plots in `*_files/figure-*/`. Pictures made elsewhere with `cairo_pdf()` are left alone and may fail the check.
 - **Two-sided printing** is a Quarto profile, `example-thesis/_quarto-print.yml`, so the online version cannot be affected.
 - **Citations** use upstream's `apa.csl`, which sorts by author, then date. Quarto makes the HTML book's reference list in a separate step that ignores the language and sorts it by English rules, so `references-order.html` sorts it again in the browser by the first author's surname (Č after C, Ch after H).
 - **Fonts:** Liberation Serif everywhere. R plots get it from the default font of their graphics device (`knitr: opts_chunk: dev.args` in `_extension.yml`), so no R code is needed. A plot that sets its own `family`, or a chunk with another `dev`, is not covered. The font must be installed on the computer. Whoever changes `mainfont` must change it there too.
@@ -63,6 +68,7 @@ Copy `example-thesis/` to a temporary folder, copy `_extensions/apaquarto` and `
 
 - every `NOTE-…` text appears exactly once in the PDF and once in the HTML
 - figures and tables are numbered in order, and "Seznam tabulek" lists each table once
+- the log says `[verapdf]: ... PASSED` (needs `quarto install verapdf`), also with an equation and a plot with Czech letters
 - page numbers start at Úvod, with no blank page before it
 - `pdffonts` on the PDF shows only Liberation fonts (and Latin Modern Math for equations)
 - `quarto render --profile print --to apathesis-pdf` still alternates the margins

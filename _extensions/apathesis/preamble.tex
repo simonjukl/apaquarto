@@ -25,6 +25,12 @@
   skip=10pt
 }
 \captionsetup[longtable]{skip=8pt}
+% With pdf-standard, LaTeX puts its own caption macro in place of the one above
+% at the start of the document. This puts the right one back.
+\makeatletter
+\AddToHook{begindocument/before}{\let\apathesismakecaption\@makecaption}
+\AddToHook{begindocument/end}{\let\@makecaption\apathesismakecaption}
+\makeatother
 
 % Tables stay where they are written, on the left, with even spacing
 \usepackage{float}
